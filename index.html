@@ -138,31 +138,42 @@ const QUESTION_SECONDS = 20;
    THE QUESTIONS — edit freely!
    In each "a" list, the FIRST answer is the correct one.
    (The game shuffles the order for everyone, so don't worry.)
-   pts: 20 makes a double-points bonus question.
+   The questions are shuffled for every new game, and the LAST question
+   of each game is worth double points.
    ===================================================================== */
-const ROUNDS = {
-  1: { name: "Christmas Warm-up", level: "Easy" },
-  2: { name: "Holiday Pop Culture", level: "Medium" },
-  3: { name: "The Christmas Brain Freeze", level: "Hard" }
-};
 const QUESTIONS = [
-  { r: 1, q: "In the poem “’Twas the Night Before Christmas”, how many reindeer pull Santa’s sleigh?", a: ["8", "6", "9", "12"] },
-  { r: 1, q: "What plant are people supposed to kiss under at Christmas?", a: ["Mistletoe", "Holly", "Ivy", "Poinsettia"] },
-  { r: 1, q: "Which country is credited with starting the Christmas tree tradition?", a: ["Germany", "United States", "France", "Italy"] },
-  { r: 1, q: "In “The Twelve Days of Christmas”, what is given on the first day?", a: ["A partridge in a pear tree", "Two turtle doves", "Five gold rings", "Three French hens"] },
-  { r: 1, q: "What is the name of the four weeks leading up to Christmas?", a: ["Advent", "Lent", "Epiphany", "Easter"] },
+  { q: "In the poem “’Twas the Night Before Christmas”, how many reindeer pull Santa’s sleigh?", a: ["8", "6", "9", "12"] },
+  { q: "What plant are people supposed to kiss under at Christmas?", a: ["Mistletoe", "Holly", "Ivy", "Poinsettia"] },
+  { q: "Which country is credited with starting the Christmas tree tradition?", a: ["Germany", "United States", "France", "Italy"] },
+  { q: "In “The Twelve Days of Christmas”, what is given on the first day?", a: ["A partridge in a pear tree", "Two turtle doves", "Five gold rings", "Three French hens"] },
+  { q: "What is the name of the four weeks leading up to Christmas?", a: ["Advent", "Lent", "Epiphany", "Easter"] },
 
-  { r: 2, q: "In the movie “Home Alone”, which city does the McCallister family fly to without Kevin?", a: ["Paris", "London", "Rome", "Miami"] },
-  { r: 2, q: "Who sings the 1994 hit “All I Want for Christmas Is You”?", a: ["Mariah Carey", "Whitney Houston", "Celine Dion", "Madonna"] },
-  { r: 2, q: "In Charles Dickens’ “A Christmas Carol”, what is Scrooge’s first name?", a: ["Ebenezer", "Ezekiel", "Edmund", "Elijah"] },
-  { r: 2, q: "What is the name of the Grinch’s loyal dog?", a: ["Max", "Buddy", "Rex", "Spot"] },
-  { r: 2, q: "In the movie “Elf”, what are the four main food groups of elves?", a: ["Candy, candy canes, candy corn & syrup", "Cookies, milk, cake & fudge", "Sugar, sprinkles, gingerbread & cocoa", "Pie, pudding, toffee & jam"] },
+  { q: "In the movie “Home Alone”, which city does the McCallister family fly to without Kevin?", a: ["Paris", "London", "Rome", "Miami"] },
+  { q: "Who sings the 1994 hit “All I Want for Christmas Is You”?", a: ["Mariah Carey", "Whitney Houston", "Celine Dion", "Madonna"] },
+  { q: "In Charles Dickens’ “A Christmas Carol”, what is Scrooge’s first name?", a: ["Ebenezer", "Ezekiel", "Edmund", "Elijah"] },
+  { q: "What is the name of the Grinch’s loyal dog?", a: ["Max", "Buddy", "Rex", "Spot"] },
+  { q: "In the movie “Elf”, what are the four main food groups of elves?", a: ["Candy, candy canes, candy corn & syrup", "Cookies, milk, cake & fudge", "Sugar, sprinkles, gingerbread & cocoa", "Pie, pudding, toffee & jam"] },
 
-  { r: 3, q: "Which of Santa’s reindeer shares its name with the Roman god of love?", a: ["Cupid", "Comet", "Vixen", "Blitzen"] },
-  { r: 3, q: "In 1836, which was the first US state to make Christmas an official holiday?", a: ["Alabama", "Virginia", "New York", "Louisiana"] },
-  { r: 3, q: "The red “petals” of which Christmas plant are actually leaves?", a: ["Poinsettia", "Holly", "Amaryllis", "Christmas cactus"] },
-  { r: 3, q: "In which country was “Silent Night” first performed, in 1818?", a: ["Austria", "Germany", "Switzerland", "England"] },
-  { r: 3, q: "🌟 BONUS (double points!) In the Philippines, the Christmas season famously begins in which month?", a: ["September", "October", "November", "December"], pts: 20 }
+  { q: "Which of Santa’s reindeer shares its name with the Roman god of love?", a: ["Cupid", "Comet", "Vixen", "Blitzen"] },
+  { q: "The red “petals” of which Christmas plant are actually leaves?", a: ["Poinsettia", "Holly", "Amaryllis", "Christmas cactus"] },
+  { q: "In the Philippines, the Christmas season famously begins in which month?", a: ["September", "October", "November", "December"] },
+
+  { q: "Simbang Gabi is a series of how many dawn Masses before Christmas?", a: ["9", "7", "12", "5"] },
+  { q: "What is the star-shaped Filipino Christmas lantern called?", a: ["Parol", "Belen", "Bibingka", "Puto bumbong"] },
+  { q: "What is the big family feast on Christmas Eve called in the Philippines?", a: ["Noche Buena", "Media Noche", "Simbang Gabi", "Misa de Gallo"] },
+  { q: "Which rice cake, baked in banana leaves and topped with salted egg, is a favorite after Simbang Gabi?", a: ["Bibingka", "Puto bumbong", "Suman", "Kutsinta"] },
+  { q: "Which city is known as the “Christmas Capital of the Philippines” for its Giant Lantern Festival?", a: ["San Fernando, Pampanga", "Baguio", "Vigan", "Cebu City"] },
+  { q: "Which singer’s Christmas songs start playing in the Philippines as soon as September arrives?", a: ["Jose Mari Chan", "Gary Valenciano", "Martin Nievera", "Ogie Alcasid"] },
+  { q: "Who do Filipino kids visit at Christmas hoping for gifts or aguinaldo?", a: ["Their Ninong and Ninang", "Their Tito and Tita", "Their Lolo and Lola", "Their Kuya and Ate"] },
+  { q: "Which round cheese with a red wax coating is a must on the Noche Buena table?", a: ["Queso de bola", "Kesong puti", "Mozzarella", "Cheddar"] },
+
+  { q: "Who is the Tuslob-Pan Queen?", a: ["Margie C", "Pam", "Jojie", "Margie A"] },
+  { q: "Who is our live seller who wants us to buy silver or gold?", a: ["Jojie", "Margie", "Pam", "Debra"] },
+  { q: "Which family has names that start with J and L?", a: ["Suyko", "Aure", "Pontillas", "Chan"] },
+  { q: "Which family will produce a pianist someday?", a: ["Aure", "Buse", "Chan", "Suyko"] },
+  { q: "This group celebrates friendship, thanksgiving and family. What is it called?", a: ["Aawwoo", "Aaiwaaa", "Get Get Aww", "Aw Waww Awooo"] },
+  { q: "Who is the youngest member of the Buse family?", a: ["Popoy", "Biboy", "Alexis", "Ramby"] },
+  { q: "Which list puts Nino, Anne, Margie, Joy, Rovi and Grego in order from eldest to youngest?", a: ["Margie, Nino, Joy, Anne, Rovi, Grego", "Nino, Margie, Anne, Joy, Rovi, Grego", "Joy, Nino, Grego, Rovi, Anne, Margie", "Nino, Anne, Joy, Rovi, Margie, Grego"] }
 ];
 
 /* ===================================================================== */
@@ -178,7 +189,7 @@ const $app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const toArr = v => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.keys(v).sort((a, b) => a - b).map(k => v[k]) : []);
 function myQuestions() {
-  try { const s = JSON.parse(localStorage.getItem("xmasQuestionsV1") || "null"); if (Array.isArray(s) && s.length) return s; } catch { }
+  try { const s = JSON.parse(localStorage.getItem("xmasQuestionsV3") || "null"); if (Array.isArray(s) && s.length) return s; } catch { }
   return QUESTIONS;
 }
 /* The questions for the current game (saved with the game, so every phone sees the same ones) */
@@ -186,7 +197,7 @@ function QS() {
   const q = data && data.state && data.state.qs;
   return q ? toArr(q).map(x => ({ ...x, a: toArr(x.a) })) : myQuestions();
 }
-const pts = i => (QS()[i] && QS()[i].pts) || 10;
+const pts = i => (i === QS().length - 1 ? 20 : 10);
 
 /* ---------- Cartoon mascots (hand-drawn SVG) ---------- */
 function mascot(team, size = 80) {
@@ -382,9 +393,9 @@ function tick() {
 const timerHtml = dl => `<div class="timerwrap"><div class="timer" data-deadline="${dl}"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="track"/><circle cx="40" cy="40" r="34" class="ring"/></svg><b>${QUESTION_SECONDS}</b></div></div>`;
 
 function qHead(i) {
-  const R = ROUNDS[QS()[i].r] || { name: "", level: "" };
-  return `<div class="qmeta"><span>Question ${i + 1} of ${QS().length}</span><span class="badge ${pts(i) > 10 ? "bonus" : ""}">${pts(i)} pts</span></div>
-  <div class="hint" style="margin-top:4px">Round ${QS()[i].r} · ${esc(R.name)} · ${esc(R.level)}</div>`;
+  const last = i === QS().length - 1;
+  return `<div class="qmeta"><span>Question ${i + 1} of ${QS().length}</span><span class="badge ${last ? "bonus" : ""}">${pts(i)} pts</span></div>
+  ${last ? `<div class="hint" style="margin-top:4px">🌟 Final question — double points!</div>` : ""}`;
 }
 function scoreboard(st, myTeam) {
   const sc = (st && st.scores) || {};
@@ -440,33 +451,29 @@ function notFoundView() {
 /* ---------- QUESTION EDITOR (host) ---------- */
 let draft = null;
 function editorView() {
-  if (!draft) draft = JSON.parse(JSON.stringify(QS()));
-  const rOpt = (sel) => Object.keys(ROUNDS).map(r => `<option value="${r}" ${Number(sel) === Number(r) ? "selected" : ""}>Round ${r} · ${esc(ROUNDS[r].name)}</option>`).join("");
+  if (!draft) draft = JSON.parse(JSON.stringify(myQuestions())).map(q => ({ q: q.q, a: toArr(q.a) }));
   return {
     key: "editor", keep: true, html: `
     <div class="top"><span class="brand">✏️ Your questions</span><span class="tchip" style="--c:#2B1B17">${draft.length}</span></div>
     <div class="card"><p>Type the <b>correct answer in the green box</b> and three wrong answers below it. The game mixes up the order for players.</p>
-      <p class="hint">Saved on this phone, so they'll be ready next time too.</p></div>
+      <p class="hint">Saved on this phone. Every game shuffles them, and the last one is worth double points.</p></div>
     <div id="qlist">${draft.map((q, i) => `<div class="card qed" data-i="${i}">
       <div class="qmeta"><b>Question ${i + 1}</b><span><button class="mini" data-act="q-up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move up">▲</button><button class="mini" data-act="q-down" data-i="${i}" ${i === draft.length - 1 ? "disabled" : ""} aria-label="Move down">▼</button><button class="mini red" data-act="q-del" data-i="${i}">Delete</button></span></div>
       <textarea class="field" name="q" rows="2" maxlength="200" placeholder="Type your question…">${esc(q.q)}</textarea>
       <input class="field right" name="a0" maxlength="80" placeholder="✔ Correct answer" value="${esc(q.a[0])}">
       <input class="field" name="a1" maxlength="80" placeholder="Wrong answer" value="${esc(q.a[1])}">
       <input class="field" name="a2" maxlength="80" placeholder="Wrong answer" value="${esc(q.a[2])}">
-      <input class="field" name="a3" maxlength="80" placeholder="Wrong answer" value="${esc(q.a[3])}">
-      <div class="row" style="align-items:center;margin-top:6px"><select class="field" name="r">${rOpt(q.r || 1)}</select>
-      <label class="dbl"><input type="checkbox" name="pts" ${q.pts === 20 ? "checked" : ""}> Double points</label></div></div>`).join("")}</div>
+      <input class="field" name="a3" maxlength="80" placeholder="Wrong answer" value="${esc(q.a[3])}"></div>`).join("")}</div>
     <button class="btn white" data-act="q-add">➕ Add a question</button>
     <button class="btn green" data-act="q-save">💾 Save questions</button>
-    <div class="row"><button class="btn white small" data-act="q-cancel">Cancel</button><button class="btn white small" data-act="q-reset">Use the Christmas set</button></div>`
+    <div class="row"><button class="btn white small" data-act="q-cancel">Cancel</button><button class="btn white small" data-act="q-reset">Use the built-in questions</button></div>`
   };
 }
 /* read what's typed into the editor back into the draft */
 function readDraft() {
   document.querySelectorAll(".qed").forEach(el => {
     const i = Number(el.dataset.i), f = n => el.querySelector(`[name=${n}]`);
-    draft[i] = { r: Number(f("r").value) || 1, q: f("q").value.trim(), a: [0, 1, 2, 3].map(k => f("a" + k).value.trim()) };
-    if (f("pts").checked) draft[i].pts = 20;
+    draft[i] = { q: f("q").value.trim(), a: [0, 1, 2, 3].map(k => f("a" + k).value.trim()) };
   });
 }
 function redrawEditor() { lastKey = ""; const y = scrollY; render(); scrollTo(0, y); }
@@ -625,7 +632,9 @@ function hostView() {
       <div class="card center"><div class="hint">Question ${i + 1} answer</div><div class="verdict">${esc(q.a[0])}</div></div>
       <div class="card"><h2>Who got it?</h2>${TEAM_IDS.map(t => `<div class="tres"><span>${TEAMS[t].name}: ${cnt[t] || 0} correct</span><span>+${res[t] || 0}</span></div>`).join("")}</div>
       <div class="card"><h2>Scoreboard</h2>${scoreboard(st)}<p class="hint">Read out the standings for some drama! 🥁</p></div>
-      ${last ? `<button class="btn" data-act="finish">🏆 Reveal the winner!</button>` : `<button class="btn green" data-act="start" data-i="${i + 1}">Next: Question ${i + 2} ▶</button>`}${foot}` };
+      ${last ? "" : `<button class="btn green" data-act="start" data-i="${i + 1}">Next: Question ${i + 2} ▶</button>`}
+      <button class="btn ${last ? "" : "white"}" data-act="finish">🏆 Finish & tally scores</button>
+      <p class="hint center" style="color:#fff">${last ? "That was the last question!" : `${QS().length - i - 1} questions left — finish whenever you like.`}</p>${foot.replace('<button data-act="finish">Finish game now</button>', "")}` };
   }
 
   return finalView(null);
@@ -656,11 +665,11 @@ const actions = {
     if (st && data.hostUid === uid && !["lobby", "teams"].includes(st.phase)) return toast("Questions can only be changed before the game starts");
     draft = null; editing = true; lastKey = ""; render(); scrollTo(0, 0);
   },
-  async "q-add"() { readDraft(); draft.push({ r: 1, q: "", a: ["", "", "", ""] }); redrawEditor(); const l = document.querySelectorAll(".qed"); l[l.length - 1].scrollIntoView({ block: "center" }); },
+  async "q-add"() { readDraft(); draft.push({ q: "", a: ["", "", "", ""] }); redrawEditor(); const l = document.querySelectorAll(".qed"); l[l.length - 1].scrollIntoView({ block: "center" }); },
   async "q-del"(ds) { readDraft(); if (draft.length <= 1) return toast("You need at least one question"); draft.splice(Number(ds.i), 1); redrawEditor(); },
   async "q-up"(ds) { readDraft(); const i = Number(ds.i); [draft[i - 1], draft[i]] = [draft[i], draft[i - 1]]; redrawEditor(); },
   async "q-down"(ds) { readDraft(); const i = Number(ds.i); [draft[i + 1], draft[i]] = [draft[i], draft[i + 1]]; redrawEditor(); },
-  async "q-reset"() { if (!confirm("Replace your questions with the ready-made Christmas set?")) return; draft = JSON.parse(JSON.stringify(QUESTIONS)); redrawEditor(); },
+  async "q-reset"() { if (!confirm("Replace your questions with the built-in set?")) return; draft = JSON.parse(JSON.stringify(QUESTIONS)).map(q => ({ q: q.q, a: q.a })); redrawEditor(); },
   async "q-cancel"() { editing = false; draft = null; lastKey = ""; render(); scrollTo(0, 0); },
   async "q-save"() {
     readDraft();
@@ -673,9 +682,9 @@ const actions = {
     const norm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     for (let i = 0; i < draft.length; i++) for (let j = i + 1; j < draft.length; j++)
       if (norm(draft[i].q) === norm(draft[j].q)) return toast(`Questions ${i + 1} and ${j + 1} are the same — change or delete one`);
-    try { localStorage.setItem("xmasQuestionsV1", JSON.stringify(draft)); } catch { }
+    try { localStorage.setItem("xmasQuestionsV3", JSON.stringify(draft)); } catch { }
     const st = data && data.state;
-    if (room && data && data.hostUid === uid && st && ["lobby", "teams"].includes(st.phase)) await api.set(`${base()}/state/qs`, draft);
+    if (room && data && data.hostUid === uid && st && ["lobby", "teams"].includes(st.phase)) await api.set(`${base()}/state/qs`, shuffle(draft.map(q => ({ q: q.q, a: [...q.a] }))));
     editing = false; draft = null; lastKey = ""; render(); scrollTo(0, 0);
     toast("Questions saved! 🎄");
   },
@@ -736,7 +745,7 @@ async function createRoom() {
     const code = Array.from({ length: 4 }, () => L[Math.floor(Math.random() * L.length)]).join("");
     if (await api.get(`rooms/${code}/hostUid`)) continue;
     await api.set(`rooms/${code}/hostUid`, uid);
-    await api.set(`rooms/${code}/state`, { phase: "lobby", qIndex: -1, createdAt: api.now(), scores: { santa: 0, elves: 0, stars: 0 }, qs: myQuestions() });
+    await api.set(`rooms/${code}/state`, { phase: "lobby", qIndex: -1, createdAt: api.now(), scores: { santa: 0, elves: 0, stars: 0 }, qs: shuffle(myQuestions().map(q => ({ q: q.q, a: [...toArr(q.a)] }))) });
     try { localStorage.setItem((DEMO ? "xmasLastHostPractice" : "xmasLastHost"), code); } catch { }
     go(code, true);
     return;
